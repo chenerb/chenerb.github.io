@@ -9,5 +9,3 @@ Undergraduate in Information Engineering at the School of Integrated Circuits (S
 **B.E. in Information Engineering**<br>
 School of Integrated Circuits (School of Information Science and Electronic Engineering), Shanghai Jiao Tong University
 <small class="education-period">September 2023 – June 2027 (expected)</small>
-
-IELTS: 6.5
