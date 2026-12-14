@@ -11,7 +11,3 @@ School of Integrated Circuits (School of Information Science and Electronic Engi
 <small class="education-period">September 2023 – June 2027 (expected)</small>
 
 IELTS: 6.5
-
-## Skills
-
-Python, C, C++, Java, JavaScript, MATLAB, SPSS, LaTeX, MS Excel, and Canva.

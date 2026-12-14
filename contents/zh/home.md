@@ -11,7 +11,3 @@
 <small class="education-period">2023 年 9 月—2027 年 6 月（预计毕业）</small>
 
 英语能力：雅思 6.5 分
-
-## 专业技能
-
-编程语言：Python、C、C++、Java、JavaScript；常用工具：MATLAB、SPSS、LaTeX、MS Excel、Canva。
