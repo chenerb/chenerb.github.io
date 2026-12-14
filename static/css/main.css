@@ -1,17 +1,17 @@
-/* Academic layout inspired by al-folio; Bootstrap supplies navigation behavior. */
+/* Academic profile and project archive; Bootstrap supplies navigation behavior. */
 :root {
-    --site-background: #ffffff;
+    --site-background: #f6f7f8;
     --site-ink: #29292e;
     --site-muted: #696970;
     --site-line: #e8e8eb;
-    --site-accent: #a12662;
-    --site-tint: #faf3f6;
+    --site-accent: #245e75;
+    --site-tint: #e7eff3;
     --site-font: "Roboto", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
     --bs-body-font-family: var(--site-font);
     --bs-body-color: var(--site-ink);
     --bs-body-bg: var(--site-background);
     --bs-link-color: var(--site-accent);
-    --bs-link-hover-color: #7b1949;
+    --bs-link-hover-color: #164053;
 }
 html { scroll-padding-top: 88px; }
 body {
@@ -23,7 +23,7 @@ body {
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
 }
-::selection { color: var(--site-ink); background: #ecd4e0; }
+::selection { color: var(--site-ink); background: #cfe4ed; }
 h1, h2, h3, h4, h5, h6 { font-family: var(--site-font); color: var(--site-ink); }
 a { color: var(--site-accent); text-decoration: none; text-underline-offset: 3px; }
 a:hover { color: var(--bs-link-hover-color); text-decoration: underline; }
@@ -32,7 +32,7 @@ a:focus-visible, button:focus-visible {
     outline-offset: 4px;
     border-radius: 2px;
 }
-.site-container { width: min(900px, calc(100% - 48px)); margin-inline: auto; }
+.site-container { width: min(860px, calc(100% - 48px)); margin-inline: auto; }
 .skip-link {
     position: fixed;
     left: 16px;
@@ -56,8 +56,8 @@ a:focus-visible, button:focus-visible {
     margin: 0;
     color: var(--site-ink);
     font-family: var(--site-font);
-    font-size: 18px;
-    font-weight: 500;
+    font-size: 19px;
+    font-weight: 700;
     letter-spacing: -0.02em;
 }
 #mainNav .navbar-brand:hover { color: var(--site-accent); text-decoration: none; }
@@ -82,7 +82,8 @@ a:focus-visible, button:focus-visible {
     outline-offset: 4px;
 }
 #main-content:focus { outline: none; }
-.profile-section { padding: 56px 0 0; }
+main.site-container { max-width: 740px; }
+.profile-section { padding: 40px 0 0; }
 .profile-section h1 {
     margin: 0 0 8px;
     font-size: clamp(36px, 4vw, 46px);
@@ -100,23 +101,30 @@ a:focus-visible, button:focus-visible {
     vertical-align: 0.06em;
 }
 .profile-affiliation { margin: 0; color: var(--site-muted); font-size: 15px; }
-.profile-layout {
+.profile-heading {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 218px;
-    gap: 48px;
-    align-items: start;
-    margin-top: 28px;
+    grid-template-columns: minmax(0, 1fr) clamp(72px, 15vw, 116px);
+    align-items: center;
+    gap: clamp(12px, 3vw, 32px);
 }
-.profile-copy { min-width: 0; }
 .profile-photo { margin: 0; }
-.profile-photo img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.profile-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    height: auto;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 50%;
+}
+.profile-copy { margin-top: 28px; }
 .contact-links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     column-gap: 20px;
     row-gap: 7px;
-    margin-bottom: 25px;
+    margin-top: 14px;
     font-size: 14px;
     line-height: 1.6;
 }
@@ -134,7 +142,7 @@ a:focus-visible, button:focus-visible {
 .profile-copy .markdown-body h4 { margin: 28px 0 8px; font-size: 19px; font-weight: 500; line-height: 1.4; letter-spacing: -0.015em; }
 .education-period { display: block; margin-top: 3px; color: var(--site-muted); font-size: 14px; }
 .content-section { margin-top: 42px; padding: 32px 0 0; border-top: 1px solid var(--site-line); }
-.content-section > h2 { margin: 0 0 18px; font-size: 27px; font-weight: 400; line-height: 1.35; letter-spacing: -0.025em; }
+.content-section > h2 { margin: 0 0 18px; font-size: 28px; font-weight: 700; line-height: 1.35; letter-spacing: -0.025em; }
 .experience-list h3 { margin: 30px 0 6px; font-size: 20px; font-weight: 500; line-height: 1.45; }
 .experience-list h3:first-child { margin-top: 0; }
 .entry-meta { display: block; margin-bottom: 14px; color: var(--site-muted); font-size: 14px; }
@@ -170,16 +178,12 @@ a:focus-visible, button:focus-visible {
     #mainNav .navbar-nav { gap: 2px; padding: 10px 0 8px; }
     #mainNav .navbar-nav .nav-item .nav-link { padding: 9px 0; font-size: 15px; }
     .profile-section { padding-top: 36px; }
-    .profile-layout { grid-template-columns: minmax(0, 1fr) 170px; gap: 28px; }
     .contact-links { column-gap: 16px; }
 }
 @media (max-width: 575px) {
     .profile-section h1 { font-size: 34px; }
     .name-chinese { margin-left: 9px; font-size: 0.62em; }
     .profile-affiliation { max-width: 320px; font-size: 14px; }
-    .profile-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
-    .profile-photo { grid-row: 1; width: 154px; }
-    .contact-links { margin-bottom: 22px; }
     .content-section { margin-top: 34px; padding-top: 26px; }
     .content-section > h2 { font-size: 25px; }
     .awards-list { grid-template-columns: 42px minmax(0, 1fr); gap: 20px; }
@@ -229,4 +233,21 @@ html[lang="zh-CN"] .markdown-body { line-height: 1.85; }
 .page-mode { display: flex; justify-content: flex-end; gap: 4px; padding-top: 20px; }
 .page-mode a { padding: 5px 15px; border-radius: 24px; font-size: 14px; }
 .page-mode a[aria-current="page"] { background: var(--site-tint); }
-.page-mode + #site-status[hidden] + noscript + .profile-section { padding-top: 20px; }
+
+
+.experience-list { display: grid; gap: 16px; }
+.experience-list article {
+    padding: clamp(18px, 4vw, 32px);
+    background: #fff;
+    border: 1px solid var(--site-line);
+    border-radius: 10px;
+}
+.experience-list article > :last-child { margin-bottom: 0; }
+.experience-list article h3 { font-weight: 700; line-height: 1.35; }
+.experience-list article li::marker { color: var(--site-muted); }
+#mainNav .nav-link.active { text-decoration: underline; text-underline-offset: 6px; }
+@media (max-width: 575px) {
+    .profile-heading { align-items: start; }
+    .profile-heading .name-chinese { display: block; margin-left: 0; }
+    .contact-links { overflow-wrap: anywhere; }
+}

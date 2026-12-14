@@ -95,6 +95,16 @@ window.addEventListener('DOMContentLoaded', () => {
         });
         containers.forEach((container, index) => {
             container.innerHTML = bundle.sections[index];
+            if (container.classList.contains('experience-list')) {
+                let entry;
+                for (const element of Array.from(container.children)) {
+                    if (element.tagName === 'H3') {
+                        entry = document.createElement('article');
+                        element.before(entry);
+                    }
+                    if (entry) entry.append(element);
+                }
+            }
             container.setAttribute('aria-busy', 'false');
         });
         translateChrome(language);
