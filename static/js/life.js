@@ -1,4 +1,16 @@
 window.addEventListener('DOMContentLoaded', () => {
+    const chapters = [...document.querySelectorAll('.life-section')];
+    const chapterNav = document.querySelector('.chapter-nav');
+    function highlightChapter() {
+        const readingLine = chapterNav.offsetHeight + window.innerHeight * 0.25;
+        const chapter = chapters.filter(section => section.getBoundingClientRect().top <= readingLine).pop();
+        for (const link of chapterNav.querySelectorAll('a')) {
+            if (link.hash.slice(1) === chapter?.id) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        }
+    }
+    window.addEventListener('scroll', highlightChapter, { passive: true });
+    window.addEventListener('resize', highlightChapter);
     let storage;
     try { storage = window.localStorage; } catch { /* Persistence is optional. */ }
     function changeLanguage(language) {
@@ -29,6 +41,7 @@ window.addEventListener('DOMContentLoaded', () => {
         history.replaceState(null, '', url);
         try { storage?.setItem(HomepageLanguage.storageKey, language); } catch { /* Optional. */ }
         if (window.scrollY > 0 && anchor) window.scrollBy({ top: anchor.getBoundingClientRect().top - top, behavior: 'instant' });
+        highlightChapter();
         document.getElementById('language-status').textContent = language === 'zh' ? '页面已切换为中文。' : 'Page language: English.';
     }
     document.querySelectorAll('[data-language]').forEach(button => {
